@@ -1,0 +1,47 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateReservationInput {
+  date: String!
+  guestName: String!
+  restaurantId: ID!
+}
+
+input CreateRestaurantInput {
+  closeHour: String!
+  name: String!
+  openHour: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  createReservation(input: CreateReservationInput!): Reservation!
+  createRestaurant(input: CreateRestaurantInput!): Restaurant!
+}
+
+type Query {
+  getRestaurant(id: ID!): Restaurant!
+  getRestaurants: [Restaurant!]!
+}
+
+type Reservation {
+  _id: ID!
+  date: DateTime!
+  guestName: String!
+  restaurant: Restaurant
+  restaurantId: ID!
+}
+
+type Restaurant {
+  _id: ID!
+  closeHour: String!
+  name: String!
+  openHour: String!
+  reservationCount: Float
+  reservations: [Reservation!]
+}

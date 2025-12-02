@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+
+    {
+      "type": "node",
+      "request": "attach",
+      "name": "restaurants",
+      "address": "localhost",
+      "port": 9229,
+      "timeout": 10000,
+      // "stopOnEntry": true,
+      "localRoot": "${workspaceFolder}",
+      "remoteRoot": "/app",
+      "sourceMaps": true,
+      "internalConsoleOptions": "neverOpen",
+    }
+  ]
+}
